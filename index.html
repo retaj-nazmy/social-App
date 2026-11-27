@@ -1,0 +1,9 @@
+<script src="https://accounts.google.com/gsi/client" async></script>
+<div id="g_id_onload"
+  data-client_id="195621374744-enj9bplpc2fq84mm5lnn5e855olfpa23.apps.googleusercontent.com"
+  data-callback="handle"></div>
+<div class="g_id_signin"></div>
+<textarea id="out" rows="10" cols="60"></textarea>
+<script>
+  function handle(r) { document.getElementById("out").value = r.credential }
+</script>
