@@ -15,6 +15,11 @@ const emailUser = process.env.EMAIL
 const appPassword = process.env.APP_PASSWORD
 const redisURL= process.env.REDIS_URL
 const googleClientID = process.env.GOOGLE_CLIENT_ID as string
+const AWSkeyId = process.env.AWS_KEY_ID
+const AWSsecretAccessKey = process.env.AWS_SECRET_ACCESS_KEY
+const AWSregion = process.env.AWS_REGION
+const BucketName = process.env.BUCKET_NAME
+
 
 export const env ={
     port,
@@ -28,5 +33,9 @@ export const env ={
     emailUser,
     appPassword,
     redisURL,
-    googleClientID
+    googleClientID,
+    AWSkeyId,
+    AWSsecretAccessKey,
+    AWSregion,
+    BucketName
 }

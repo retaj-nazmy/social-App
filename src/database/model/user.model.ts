@@ -1,6 +1,5 @@
 import mongoose, { model, Types } from "mongoose";
 import { IUser } from "../../common/interface/user.interface";
-import { number } from "zod";
 import { RoleEnum } from "../../common/enums/user.enum";
 
 const userSchema = new mongoose.Schema<IUser>({

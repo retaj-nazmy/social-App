@@ -1,5 +1,7 @@
 import express, { json } from 'express';
 import authRouter from './module/auth/auth.controller';
+import postRouter from './module/posts/post.controller'
+import commentRouter from './module/comments/comment.controller'
 import type { NextFunction, Request, Response } from 'express';
 import { globalHandlingError } from './common/utils/handlingError';
 import { ApplicationExceptuon, NotFoundException } from './common/exception/error.exception';
@@ -30,6 +32,8 @@ app.use(cors({
 DatabaseConnection()
 redisService.connect()
 app.use('/auth', authRouter);   
+app.use('/post', postRouter);   
+app.use('/comment', commentRouter);   
 
 app.get('/', (req:Request , res:Response, next:NextFunction)=>{
     successResponse({res, message: "server is running",data: "test"})

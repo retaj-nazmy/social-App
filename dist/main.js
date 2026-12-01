@@ -38,6 +38,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importStar(require("express"));
 const auth_controller_1 = __importDefault(require("./module/auth/auth.controller"));
+const post_controller_1 = __importDefault(require("./module/posts/post.controller"));
+const comment_controller_1 = __importDefault(require("./module/comments/comment.controller"));
 const handlingError_1 = require("./common/utils/handlingError");
 const success_response_1 = require("./common/exception/success.response");
 const cors_1 = __importDefault(require("cors"));
@@ -59,6 +61,8 @@ app.use((0, cors_1.default)({
 (0, connection_1.DatabaseConnection)();
 redis_service_1.redisService.connect();
 app.use('/auth', auth_controller_1.default);
+app.use('/post', post_controller_1.default);
+app.use('/comment', comment_controller_1.default);
 app.get('/', (req, res, next) => {
     (0, success_response_1.successResponse)({ res, message: "server is running", data: "test" });
 });
