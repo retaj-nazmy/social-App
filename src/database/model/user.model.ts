@@ -1,5 +1,6 @@
 import mongoose, { model, Types } from "mongoose";
 import { IUser } from "../../common/interface/user.interface";
+import { number } from "zod";
 import { RoleEnum } from "../../common/enums/user.enum";
 
 const userSchema = new mongoose.Schema<IUser>({
@@ -25,6 +26,7 @@ const userSchema = new mongoose.Schema<IUser>({
   },
   age: {
     type: Number,
+    required:false
   },
   role: {
     type: Number,
@@ -47,6 +49,10 @@ const userSchema = new mongoose.Schema<IUser>({
      type: Boolean,
       default: false
      },
+     image:{
+      type:String,
+      required:false
+     }
 });
 
 export const userModel = model<IUser>("user", userSchema);

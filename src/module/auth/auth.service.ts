@@ -21,6 +21,7 @@ import jwt, { JwtPayload } from "jsonwebtoken";
 import crypto from "crypto";
 import { auth, OAuth2Client } from "google-auth-library";
 import { env } from "../../config/env.service";
+import { s3Service } from "../../common/services/cloud.service";
 
 export class AuthService {
   private authReposatory: DatabaseReposatory<IUser>;
@@ -51,8 +52,8 @@ export class AuthService {
   }
 
   //SIGNUP
-  async signup(data: IUser): Promise<any> {
-    let { name, email, password, confirmPassword, age, phone } = data;
+  async signup(data: IUser, file: Express.Multer.File): Promise<any> {
+    let { name, email, password, confirmPassword,  phone } = data;
     let existedUser = await this.authReposatory.findOne({ filter: { email } });
     if (existedUser) {
       throw new BadRequestException("email already exist");
@@ -65,12 +66,18 @@ export class AuthService {
       throw new BadRequestException("password not hashed");
     }
     let otp = crypto.randomInt(100000, 1000000);
+    let key: string = "";
+    if (file) {
+      // key = await s3Service.createPresignUrl({originalname:"test-img"})
+      key = await s3Service.uploadBigAsset({ file }) as string;
+    }
     let addedUser = await this.authReposatory.create({
       name,
       email,
       password: hashedPassword,
-      age,
+      // age,
       phone,
+      image:key
     });
 
     redisService.set(`${addedUser._id}:OTP`, String(otp), 300);
@@ -79,6 +86,7 @@ export class AuthService {
       subject: "signup",
       html: `<h1>${otp}</h1>`,
     });
+    // return addedUser
     return {
       message: "signup",
       User: {

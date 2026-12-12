@@ -7,6 +7,7 @@ import { loginSchema, signupSchema } from "./auth.validation";
 import { successResponse } from "../../common/exception/success.response";
 import { IRequest } from "../../common/interface/request.interface";
 import { auth } from "../../common/middleware/auth.middleware";
+import { upload } from "../../common/utils/multer";
 
 // const authservice = new AuthService('test')
 
@@ -22,10 +23,10 @@ router.post(
 );
 
 router.post(
-  "/signup",
+  "/signup",upload({}).single("image"),
   validation(signupSchema),
   async (req: Request, res: Response): Promise<void> => {
-    let data = await authservice.signup(req.body);
+    let data = await authservice.signup(req.body, req.file as Express.Multer.File);
     successResponse({ res, message: "signup success", data });
   },
 );

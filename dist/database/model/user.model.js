@@ -59,6 +59,7 @@ const userSchema = new mongoose_1.default.Schema({
     },
     age: {
         type: Number,
+        required: false
     },
     role: {
         type: Number,
@@ -81,5 +82,9 @@ const userSchema = new mongoose_1.default.Schema({
         type: Boolean,
         default: false
     },
+    image: {
+        type: String,
+        required: false
+    }
 });
 exports.userModel = (0, mongoose_1.model)("user", userSchema);

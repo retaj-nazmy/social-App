@@ -9,14 +9,15 @@ const validation_service_1 = require("../../common/services/validation.service")
 const auth_validation_1 = require("./auth.validation");
 const success_response_1 = require("../../common/exception/success.response");
 const auth_middleware_1 = require("../../common/middleware/auth.middleware");
+const multer_1 = require("../../common/utils/multer");
 // const authservice = new AuthService('test')
 const router = (0, express_1.Router)();
 router.post("/login", (0, validation_service_1.validation)(auth_validation_1.loginSchema), async (req, res) => {
     let data = await auth_service_1.default.login(req.body);
     (0, success_response_1.successResponse)({ res, message: "login", data });
 });
-router.post("/signup", (0, validation_service_1.validation)(auth_validation_1.signupSchema), async (req, res) => {
-    let data = await auth_service_1.default.signup(req.body);
+router.post("/signup", (0, multer_1.upload)({}).single("image"), (0, validation_service_1.validation)(auth_validation_1.signupSchema), async (req, res) => {
+    let data = await auth_service_1.default.signup(req.body, req.file);
     (0, success_response_1.successResponse)({ res, message: "signup success", data });
 });
 router.get("/get-user-profile", auth_middleware_1.auth, async (req, res, next) => {

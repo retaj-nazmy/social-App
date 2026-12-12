@@ -15,4 +15,5 @@ export interface IUser {
   followers?: ObjectId[] | undefined
   following?: ObjectId[] | undefined
   isPrivate?: boolean | undefined
+  image?:string | undefined
 }

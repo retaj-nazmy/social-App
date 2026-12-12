@@ -15,6 +15,7 @@ const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const crypto_1 = __importDefault(require("crypto"));
 const google_auth_library_1 = require("google-auth-library");
 const env_service_1 = require("../../config/env.service");
+const cloud_service_1 = require("../../common/services/cloud.service");
 class AuthService {
     authReposatory;
     constructor() {
@@ -41,8 +42,8 @@ class AuthService {
         return { message: "user login successfully", accessToken, refreshToken };
     }
     //SIGNUP
-    async signup(data) {
-        let { name, email, password, confirmPassword, age, phone } = data;
+    async signup(data, file) {
+        let { name, email, password, confirmPassword, phone } = data;
         let existedUser = await this.authReposatory.findOne({ filter: { email } });
         if (existedUser) {
             throw new error_exception_1.BadRequestException("email already exist");
@@ -55,12 +56,18 @@ class AuthService {
             throw new error_exception_1.BadRequestException("password not hashed");
         }
         let otp = crypto_1.default.randomInt(100000, 1000000);
+        let key = "";
+        if (file) {
+            // key = await s3Service.createPresignUrl({originalname:"test-img"})
+            key = await cloud_service_1.s3Service.uploadBigAsset({ file });
+        }
         let addedUser = await this.authReposatory.create({
             name,
             email,
             password: hashedPassword,
-            age,
+            // age,
             phone,
+            image: key
         });
         redis_service_1.redisService.set(`${addedUser._id}:OTP`, String(otp), 300);
         await (0, email_service_1.sendEmail)({
@@ -68,6 +75,7 @@ class AuthService {
             subject: "signup",
             html: `<h1>${otp}</h1>`,
         });
+        // return addedUser
         return {
             message: "signup",
             User: {
